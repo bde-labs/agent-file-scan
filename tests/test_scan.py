@@ -213,7 +213,7 @@ class FileTests(unittest.TestCase):
     def test_named_pipe_is_reported_without_blocking(self) -> None:
         with tempfile.TemporaryDirectory() as root:
             os.mkfifo(os.path.join(root, 'AGENTS.md'))
-            result = subprocess.run([sys.executable, '-m', 'agent_file_scan.cli', root],
+            result = subprocess.run([sys.executable, '-B', '-m', 'agent_file_scan.cli', root],
                                     capture_output=True, text=True, timeout=5)
         self.assertEqual(result.returncode, 1)
         self.assertIn('AGENTS.md:0: non-regular:', result.stdout)
